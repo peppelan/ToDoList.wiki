@@ -10,3 +10,4 @@ To **run a full build/test iteration**, just run `./full_build_and_test.sh`. Thi
 - build the code
 - run the application in a container
 - execute acceptance tests on it
+this script is mostly useful for running a full non-regression check before pushing changes.
