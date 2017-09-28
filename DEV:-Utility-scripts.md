@@ -11,7 +11,7 @@ To **run acceptance tests** once you have the container running, just run `./run
 To **run a full build/test iteration**, just run `./full_build_and_test.sh`. This script will call other scripts to:
 - run the unit tests
 - build the code
-- run the application in a container
+- run the application in a container (in-memory database)
 - execute acceptance tests on it
 
 this script is mostly useful for running a full non-regression check before pushing changes.
