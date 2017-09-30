@@ -43,4 +43,33 @@ which logs, in this order:
 - *how long* it took to the app to process it.
 
 ## Manual testing of the API
-TODO a few curl commands for a full CRUD cycle
+When you first started your app, you should have an empty To-Do-List in it: you can verify by querying it via HTTP, for example with the `curl` command:
+
+    $ curl -XPOST "http://localhost:8080/todos"
+    {}
+
+then, you can insert a new To-Do:
+
+    $ curl -XPOST "http://localhost:8080/todos" -d '{"name":"Create a To-Do list ReST application", "due":"2017-09-30T23:59:59-01:00"}'
+
+.. and verify it has been created with ID 1:
+
+    $ curl -XGET "http://localhost:8080/todos"
+    {"1":{"name":"Create a To-Do list ReST application","description":"","completed":false,"due":"2017-09-30T23:59:59-01:00"}}
+
+you can then update it, for example to mark it as done:
+
+    $ curl -XPUT "http://localhost:8080/todos/1" -d '{"name":"Create a To-Do list ReST application", "due":"2017-09-30T23:59:59-01:00","completed":true}' 
+
+... and verify it has been updated:
+
+    $ curl -XGET "http://localhost:8080/todos"
+    {"1":{"name":"Create a To-Do list ReST application","description":"","completed":true,"due":"2017-09-30T23:59:59-01:00"}}
+
+or delete it:
+
+    $ curl -XDELETE "http://localhost:8080/todos/1"
+
+... and verify it is no longer there
+
+    $ curl -XGET "http://localhost:8080/todos"
