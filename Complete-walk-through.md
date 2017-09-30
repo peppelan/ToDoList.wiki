@@ -27,7 +27,7 @@ In a directory of your choice, run `git clone --recurse-submodules git@github.co
 
 ## Running the project
 - You can run the executable that has just been created by `./todolist`.
-- You can now open your browser at "http://localhost:8080" and see a welcome page.
+- You can now open your browser at http://localhost:8080 and see a welcome page, or http://localhost:8081 and find the app monitoring information also known as [expvar](https://golang.org/pkg/expvar/).
 
 ## Manual testing of the API
 TODO
