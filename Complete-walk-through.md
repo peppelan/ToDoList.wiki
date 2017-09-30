@@ -9,4 +9,7 @@ You should also set the following environment variables:
 - `GOROOT`: Should point to your Go installation (i.e., `/usr/local/go` on Mac, and `/usr/lib/go-1.X` on Ubuntu)
 - `GOPATH`: I recommend setting it to the root directory of this project's checkout. 
 
-## 
+## Docker
+If you want to run the app in a container, you should install any reasonably recent release of [Docker](https://www.docker.com).
+
+If you want to try out some of the fun stuff we'll cover later in this page, you will need Docker of version 1.10.0 or later and [Compose](https://docs.docker.com/compose/install/) 1.6.0 or later
