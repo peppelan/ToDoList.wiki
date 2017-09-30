@@ -183,6 +183,10 @@ You can also scale the database nodes:
       },
       "cluster_name" : "docker-cluster",
 
+After this command, the architecture of your application deployment will be something that looks like this:
+
+[[https://github.com/peppelan/ToDoList-images/blob/master/architecture.png|alt=architecture]]
+
 ## Monitoring
 This part is just an idea of what I'd like to do - it is not actually implemented, but most of the ingredients for it should be in place.
 
