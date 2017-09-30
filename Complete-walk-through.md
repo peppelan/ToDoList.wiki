@@ -15,7 +15,10 @@ You should also set the following environment variables:
 ## Docker
 If you want to run the app in a container, you should install any reasonably recent release of [Docker](https://www.docker.com).
 
-If you want to try out some of the fun stuff we'll cover later in this page, you will need Docker version 1.10.0 or later and [Compose](https://docs.docker.com/compose/install/) 1.6.0 or later
+If you want to try out some of the fun stuff we'll cover later in this page, you will need:
+- Docker version 1.10.0 or later
+- [Compose](https://docs.docker.com/compose/install/) 1.6.0 or later
+- make sure vm.max_map_count is adequate as described [here](https://www.elastic.co/guide/en/elasticsearch/reference/current/docker.html#docker-cli-run-prod-mode) - FYI I did not need to do this on my Mac box, and I needed this on my Ubuntu 16.04 box.
 
 # Getting started with the project
 ## Checking out the project locally
@@ -112,3 +115,70 @@ and you can go through the manual testing again if you like, or more simply run 
 
     $ ./run_acceptance_tests.sh
     ok      command-line-arguments  0.006s
+
+## Scaling
+As this is a web app providing To-Do lists, and a lot of people on Earth do have stuff to be done, we can safely assume that this app will become very popular, very soon.
+
+For this purpose, the app can be used in conjunction with an [Elasticsearch](https://www.elastic.co/products/elasticsearch) NoSQL database as follows.
+
+If you installed docker-compose as per suggestion in the prerequisites, you can run, from the "ToDoList/docker-elk" folder:
+
+    $ docker-compose up -d
+    [omitting downloads]
+    Creating network "dockerelk_elk" with driver "bridge"
+    Creating network "dockerelk_dmz" with driver "bridge"
+    Creating dockerelk_elasticsearch_1
+    Creating dockerelk_kibana_1
+    Creating dockerelk_logstash_1
+    Creating dockerelk_todolist_1
+    Creating dockerelk_load_balancer_1
+   
+this command will instantiate our application in a richer deployment context:
+- a reverse proxy accepting requests on your host's port 80 (`dockerelk_load_balancer_1`)
+- the app's container, as seen before (`dockerelk_todolist_1`)
+- an Elasticsearch node (`dockerelk_elasticsearch_1`)
+- a few other containers that we'll cover later
+
+After a couple of minutes - being the time needed by Elasticsearch to become healthy, you should be able to run your manual tests on the new deployment, right as before, except that you will have to remove ":8080" from all the curl commands.
+
+Or, you can run the same acceptance tests as before, tweaked for targeting the composition:
+
+    $ ./run_prod_acceptance_tests.sh 
+    ok      command-line-arguments  1.444s
+
+Once you are happy, you can create more containers serving the application:
+
+    $ docker-compose scale todolist=3
+    Creating and starting dockerelk_todolist_2 ... done
+    Creating and starting dockerelk_todolist_3 ... done
+
+when doing so, two new containers running our application will be spawned, and the load balancer will start forwarding the requests to the three of them (more details [here](https://docs.docker.com/docker-cloud/getting-started/deploy-app/9_load-balance_the_service/)):
+
+    $ docker logs cockerels_load_balancer_1
+    [a lot of stuff]
+    backend default_service
+      server dockerelk_todolist_1 dockerelk_todolist_1:8080 check inter 2000 rise 2 fall 3
+      server dockerelk_todolist_2 dockerelk_todolist_2:8080 check inter 2000 rise 2 fall 3
+      server dockerelk_todolist_3 dockerelk_todolist_3:8080 check inter 2000 rise 2 fall 3
+    [more stuff]
+
+You can also scale the database nodes:
+    $ docker-compose scale elasticsearch=3
+    Creating and starting dockerelk_elasticsearch_2 ... done
+    Creating and starting dockerelk_elasticsearch_3 ... done
+
+... and, after a couple of minutes, see that Elasticsearch is now a three-nodes cluster:
+
+    $ docker exec -it dockerelk_elasticsearch_1 curl -u elastic:changeme -XGET "http://localhost:9200/_nodes?pretty=true" | head -7
+    {
+      "_nodes" : {
+        "total" : 3,
+        "successful" : 3,
+        "failed" : 0
+      },
+      "cluster_name" : "docker-cluster",
+
+## Monitoring
+This part is just an idea of what I'd like to do - it is not actually implemented, but most of the ingredients for it should be in place.
+
+TBD
