@@ -73,3 +73,16 @@ or delete it:
 ... and verify it is no longer there
 
     $ curl -XGET "http://localhost:8080/todos"
+
+## Automated testing
+The very same sequence that you just run, is automated in `ToDoList/src/acceptance_tests/crud.go`: you can quickly run it with the provided utility script:
+
+    $ ./run_acceptance_tests.sh 
+    ok      command-line-arguments  0.007s
+
+In addition to this, a more in-depth testing, also comprehensive of error codes checking, is implemented at unit-tests level - which you can run from the `ToDoList` folder with:
+
+    $ go test todolist
+    ok      todolist        0.009s
+
+## OK, but, can it scale?
