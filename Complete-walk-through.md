@@ -78,7 +78,7 @@ or delete it:
     $ curl -XGET "http://localhost:8080/todos"
 
 ## Automated testing
-The very same sequence that you just run, is automated in `ToDoList/src/acceptance_tests/crud.go`: you can quickly run it with the provided utility script:
+The very same sequence that you just ran, is automated in `ToDoList/src/acceptance_tests/crud.go`: you can quickly run it with the provided utility script:
 
     $ ./run_acceptance_tests.sh 
     ok      command-line-arguments  0.007s
@@ -117,9 +117,9 @@ and you can go through the manual testing again if you like, or more simply run 
     ok      command-line-arguments  0.006s
 
 # Scaling
-As this is a web app providing To-Do lists, and a lot of people on Earth do have stuff to be done, we can safely assume that this app will become very popular, very soon.
+As this is a web app providing To-Do lists, and a lot of people on Earth do have stuff to be done, we can safely assume that this app will become very popular, very soon. Or maybe it will not...
 
-For this purpose, the app can be used in conjunction with an [Elasticsearch](https://www.elastic.co/products/elasticsearch) NoSQL database as follows.
+For those who believe it will, the app can be used in conjunction with an [Elasticsearch](https://www.elastic.co/products/elasticsearch) NoSQL database as follows.
 
 ## Docker-compose
 If you installed docker-compose as per suggestion in the prerequisites, you can run, from the "ToDoList/docker-elk" folder:
@@ -138,7 +138,7 @@ this command will instantiate our application in a richer deployment context:
 - a reverse proxy accepting requests on your host's port 80 (`dockerelk_load_balancer_1`)
 - the app's container, as seen before (`dockerelk_todolist_1`)
 - an Elasticsearch node (`dockerelk_elasticsearch_1`)
-- a few other containers that we'll cover later
+- a few other containers that we'll describe later
 
 After a couple of minutes - being the time needed by Elasticsearch to become healthy, you should be able to run your manual tests on the new deployment, right as before, except that you will have to remove ":8080" from all the curl commands.
 
