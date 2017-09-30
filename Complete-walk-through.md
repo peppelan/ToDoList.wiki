@@ -29,5 +29,18 @@ In a directory of your choice, run `git clone --recurse-submodules git@github.co
 - You can run the executable that has just been created by `./todolist`.
 - You can now open your browser at http://localhost:8080 and see a welcome page, or http://localhost:8081 and find the app monitoring information also known as [expvar](https://golang.org/pkg/expvar/).
 
+The first HTTP server, listening at 8080, serves the app's APIs, while the second one is a technical HTTP server for monitoring only.
+
+While opening the former, you should see in the app's console something like:
+
+`2017/09/30 07:20:04 127.0.0.1:56075	GET	/	Index	200 (OK)	29 us`
+
+which logs, in this order:
+- *when* a request happens
+- *who* made it
+- *what* the request was
+- *how* it ended in the form of the HTTP response code (also in human readable form)
+- *how long* it took to the app to process it.
+
 ## Manual testing of the API
 TODO a few curl commands for a full CRUD cycle
