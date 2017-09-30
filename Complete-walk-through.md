@@ -85,4 +85,30 @@ In addition to this, a more in-depth testing, also comprehensive of error codes 
     $ go test todolist
     ok      todolist        0.009s
 
-## Scaling
+## Containerized deployment
+The project comes with a [Dockerfile](https://github.com/peppelan/ToDoList/blob/master/Dockerfile) to let you build a Docker image that runs the app.
+
+For this purpose, you can run the utility script:
+
+    $ ./build_docker.sh
+
+this script will compile the app and create a Docker image `to-do-list:latest` that embeds it.
+
+The resulting docker image has a small footprint (less than 16 Mb) and embeds all the metadata that is needed for running the application smoothly (exposed ports, default startup command).
+
+Once the image is built, you can also run it - make sure you have stopped the app before this:
+
+    $ ./run_docker.sh
+    to-do-list
+    a9e2d200f379535de1d8bfd2610bf8638a9252a3c5252153f39c6f9a8f721564
+
+and at this point you should see the container running:
+
+    $ docker ps
+    CONTAINER ID        IMAGE               COMMAND               CREATED             STATUS              PORTS                              NAMES
+    a9e2d200f379        to-do-list          "/usr/bin/todolist"   27 seconds ago      Up 26 seconds       0.0.0.0:8080-8081->8080-8081/tcp   to-do-list
+
+and you can go through the manual testing again if you like, or more simply run again the automated acceptance tests:
+
+    $ ./run_acceptance_tests.sh
+    ok      command-line-arguments  0.006s
