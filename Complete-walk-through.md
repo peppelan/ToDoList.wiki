@@ -116,11 +116,12 @@ and you can go through the manual testing again if you like, or more simply run 
     $ ./run_acceptance_tests.sh
     ok      command-line-arguments  0.006s
 
-## Scaling
+# Scaling
 As this is a web app providing To-Do lists, and a lot of people on Earth do have stuff to be done, we can safely assume that this app will become very popular, very soon.
 
 For this purpose, the app can be used in conjunction with an [Elasticsearch](https://www.elastic.co/products/elasticsearch) NoSQL database as follows.
 
+## Docker-compose
 If you installed docker-compose as per suggestion in the prerequisites, you can run, from the "ToDoList/docker-elk" folder:
 
     $ docker-compose up -d
@@ -146,6 +147,9 @@ Or, you can run the same acceptance tests as before, tweaked for targeting the c
     $ ./run_prod_acceptance_tests.sh 
     ok      command-line-arguments  1.444s
 
+## Creating replicas
+
+### Replicating the application
 Once you are happy, you can create more containers serving the application:
 
     $ docker-compose scale todolist=3
@@ -162,6 +166,7 @@ when doing so, two new containers running our application will be spawned, and t
       server dockerelk_todolist_3 dockerelk_todolist_3:8080 check inter 2000 rise 2 fall 3
     [more stuff]
 
+### Replicating the database
 You can also scale the database nodes:
     $ docker-compose scale elasticsearch=3
     Creating and starting dockerelk_elasticsearch_2 ... done
