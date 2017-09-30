@@ -2,6 +2,9 @@
 This page is for guiding you through the project: as I've put quite some stuff in it, I believe it would be more effective if you discover things in the right order. This page serves this purpose.
 
 # Prerequisites
+## Git
+Even though GitHub allows you to get this project as a zip, the "go" tool needs a [Git](https://git-scm.com/downloads) installation to fetch dependencies.
+
 ## Go
 You should install [Go](https://golang.org/dl/): I've tested this app with 1.9 on a Mac, and 1.8 on a Ubuntu machine; for your information, early versions of Go 1.8 and older won't work for sure because they are missing the definition of some HTTP status codes used in the app.
 
@@ -13,3 +16,18 @@ You should also set the following environment variables:
 If you want to run the app in a container, you should install any reasonably recent release of [Docker](https://www.docker.com).
 
 If you want to try out some of the fun stuff we'll cover later in this page, you will need Docker version 1.10.0 or later and [Compose](https://docs.docker.com/compose/install/) 1.6.0 or later
+
+# Getting started with the project
+## Checking out the project locally
+In a directory of your choice, run `git clone --recurse-submodules git@github.com:peppelan/ToDoList.git`: the **`--recurse-submodules`** option will also checkout a [linked project](https://github.com/peppelan/docker-elk) for the fun stuff.
+
+## Building the project
+- From the directory where you checked out the project (which from now on I will call `ToDoList`), enter the `src` directory, and run the command `go get -t ./...`: this will take a couple of minutes to get all the dependencies for the project. You will need this step only the first time you build.
+- From `ToDoList`, run the command `go build todolist`: this will create an executable called `todolist`
+
+## Running the project
+- You can run the executable that has just been created by `./todolist`.
+- You can now open your browser at "http://localhost:8080" and see a welcome page.
+
+## Manual testing of the API
+TODO
