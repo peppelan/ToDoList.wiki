@@ -116,7 +116,23 @@ and you can go through the manual testing again if you like, or more simply run 
     $ ./run_acceptance_tests.sh
     ok      command-line-arguments  0.006s
 
+## Continuous integration
+The project comes with a script that aggregates the above mentioned scripts for running a full build/test cycle:
+
+    $ ./full_build_and_test.sh 
+    --- Running Unit tests...
+    ok  	todolist	0.006s
+    --- Preparing docker image...
+    --- Running docker container...
+    to-do-list
+    2baf3cb389ac4078462848189df7ac6d473d6c2c94094a03184a1b2dc18ef261
+    --- Running Acceptance tests...
+    ok  	command-line-arguments	0.006s
+
+we can think of this as what would be run in a collaborative environment's continuous integration system (i.e. Jenkins) to finally being able to mark a commit (or a branch) as acceptable or not.
+
 # Scaling
+Here we get to the fun stuff mentioned before.
 As this is a web app providing To-Do lists, and a lot of people on Earth do have stuff to be done, we can safely assume that this app will become very popular, very soon. Or maybe it will not...
 
 For those who believe it will, the app can be used in conjunction with an [Elasticsearch](https://www.elastic.co/products/elasticsearch) NoSQL database as follows.
@@ -187,7 +203,13 @@ After this command, the architecture of your application deployment will be some
 
 [[https://github.com/peppelan/ToDoList-images/blob/master/architecture.png|alt=architecture]]
 
-## Monitoring
-This part is just an idea of what I'd like to do - it is not actually implemented, but most of the ingredients for it should be in place.
+# OK. What's next?
+This part is just a list of ideas of how I believe this project should evolve from this point on, so don't look for the code!
 
-TBD
+## Productive environments
+What we just did has created a very nice cluster of containers on our development machine, meaning resources limited to our machine which is also a single point of failure.
+
+The idea behind the deployment we just did with docker-compose is that for a productive environment it should be executed in a [swarm](https://docs.docker.com/engine/swarm/), which should require little or no change to it.
+I am also pretty confident that the same architecture can be achieved with other Docker orchestrators such as  [Kubernetes](https://kubernetes.io).
+
+Anyways, if this was the case, I would for sure have used [secrets](https://docs.docker.com/engine/swarm/secrets/) to share Elasticsearch credentials between containers.
