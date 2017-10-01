@@ -204,12 +204,37 @@ After this command, the architecture of your application deployment will be some
 [[https://github.com/peppelan/ToDoList-images/blob/master/architecture.png|alt=architecture]]
 
 # OK. What's next?
-This part is just a list of ideas of how I believe this project should evolve from this point on, so don't look for the code!
+This part is just a list of ideas of how I believe this project should evolve from this point on, so be warned that you will not find any code for the below ideas.
 
 ## Productive environments
+### Deployment on distributed hardware
 What we just did has created a very nice cluster of containers on our development machine, meaning resources limited to our machine which is also a single point of failure.
 
 The idea behind the deployment we just did with docker-compose is that for a productive environment it should be executed in a [swarm](https://docs.docker.com/engine/swarm/), which should require little or no change to it.
 I am also pretty confident that the same architecture can be achieved with other Docker orchestrators such as  [Kubernetes](https://kubernetes.io).
 
-Anyways, if this was the case, I would for sure have used [secrets](https://docs.docker.com/engine/swarm/secrets/) to share Elasticsearch credentials between containers.
+Doing so would have allowed us to share load between different physical machines, finally enabling to scale for better performance and fault tolerance.
+
+### Secrets hiding
+If we were to deploy in a productive environment, I would for sure have used [secrets](https://docs.docker.com/engine/swarm/secrets/) to share Elasticsearch credentials between containers rather than using the hard-coded, default ones.
+
+## Unit testing
+Definitely, we would need more coverage than the 70% achieved by the unit tests, especially in the Elasticsearch-based repository.
+
+## Performance testing
+Another nice thing to do would be to extend the acceptance tests to run in batches: I would like to see how the application behaves under stress, i.e. with concurrent users using the API.
+
+Another nice thing to do would be to run these tests against an application deployed with artificial bottlenecks (i.e. extremely limited resources for the database, the application, and the load balancer in turn).
+
+## Automated logs analysis
+Once we have the application running in several places at the same time, it may become difficult to catch up with the logs.
+
+For this reason, I believe that logs should be collected centrally, and [a nice way to do it](https://qbox.io/blog/how-to-elasticsearch-logstash-kibana-manage-logs) is the [Elastic stack](https://www.elastic.co/products), that is what the other containers in our docker-compose are for.
+Also, an elegant solution to feed the application logs into Elasticsearch might be [might be provided by Docker itself](https://gist.github.com/shreyu86/735f2871460a2b068080).
+
+It comes with extra features such as search capabilities, easy graph creation with aggregation and trends, and - with paid option - machine learning to detect uncommon patterns and automated alerting.
+
+## Application monitoring
+The application exposes a web server for Go's expvar service.
+
+This, too, would be better fed into Elasticsearch for automated analysis and at-a-glance monitoring of the memory used vs memory available, GCs (just to say a few) over the cluster. And [Metricbeat](https://www.elastic.co/blog/monitor-and-optimize-golang-application-by-using-elastic-stack) does that.
