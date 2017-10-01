@@ -230,11 +230,11 @@ Another nice thing to do would be to run these tests against an application depl
 Once we have the application running in several places at the same time, it may become difficult to catch up with the logs.
 
 For this reason, I believe that logs should be collected centrally, and [a nice way to do it](https://qbox.io/blog/how-to-elasticsearch-logstash-kibana-manage-logs) is the [Elastic stack](https://www.elastic.co/products), that is what the other containers in our docker-compose are for.
-Also, an elegant solution to feed the application logs into Elasticsearch might be [might be provided by Docker itself](https://gist.github.com/shreyu86/735f2871460a2b068080).
+Also, an elegant solution to feed the application logs into Elasticsearch [might be provided by Docker itself](https://gist.github.com/shreyu86/735f2871460a2b068080).
 
-It comes with extra features such as search capabilities, easy graph creation with aggregation and trends, and - with paid option - machine learning to detect uncommon patterns and automated alerting.
+The Elastic stack comes with extra features such as search capabilities, easy graph creation with aggregation and trends, and - with paid option - machine learning to detect uncommon patterns and automated alerting.
 
 ## Application monitoring
-The application exposes a web server for Go's expvar service.
+The application exposes a web server for Go's [expvar](https://golang.org/pkg/expvar/) service.
 
-This, too, would be better fed into Elasticsearch for automated analysis and at-a-glance monitoring of the memory used vs memory available, GCs (just to say a few) over the cluster. And [Metricbeat](https://www.elastic.co/blog/monitor-and-optimize-golang-application-by-using-elastic-stack) does that.
+This, too, would be better fed into Elasticsearch for automated analysis and at-a-glance monitoring of the memory used vs memory available, GCs (just to say a few) over the cluster. And [Metricbeat](https://www.elastic.co/blog/monitor-and-optimize-golang-application-by-using-elastic-stack) is meant just for this feeding.
