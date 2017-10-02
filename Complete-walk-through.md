@@ -207,7 +207,16 @@ After this command, the architecture of your application deployment will be some
 This part is just a list of ideas of how I believe this project should evolve from this point on, so be warned that you will not find any code for the below ideas.
 
 ## The app itself
-This is my first project in Go and my first ReST API implementation at the same time, so no surprises if the first thing that would need to be done next is to learn a bit more about these two topics and see what can be improved.
+### The code
+This is my first project in Go and my first ReST API implementation at the same time, so no surprises if the first thing that would need to be done next is to learn a bit more about these two topics and see what can be improved. There are good chances there is something silly here...
+
+### The architecture
+It would be nice to split the application into different parts: for example, there could be a first-level application that does the routing, and a downstream application per handler. 
+
+This would allow, just to have a few examples, for:
+- better maintainability (i.e. rewriting from scratch one of these sub-apps would be a matter of hours);
+- more fine-grained resource allocation (i.e. you may want to scale only the handlers for the "Get" requests because you believe these might be called more often;
+- better security (i.e. let the "Get" apps connect to the DB with a user that is allowed to only perform [read operations](https://www.elastic.co/guide/en/shield/current/shield-privileges.html)).
 
 ## Productive environments
 ### Deployment on distributed hardware
