@@ -219,12 +219,12 @@ It would be nice to split the application into different parts: for example, the
 
 This would allow, just to have a few examples, for:
 - better maintainability (i.e. rewriting from scratch one of these sub-apps would be a matter of hours);
-- more fine-grained resource allocation (i.e. you may want to scale only the handlers for the "Get" requests because you believe these might be called more often;
+- more fine-grained resource allocation (i.e. you may want to scale only the handlers for the "Get" requests because you believe these might be called more often);
 - better security (i.e. let the "Get" apps connect to the DB with a user that is allowed to only perform [read operations](https://www.elastic.co/guide/en/shield/current/shield-privileges.html)).
 
 ## Productive environments
 ### Deployment on distributed hardware
-What we just did has created a very nice cluster of containers on our development machine, meaning resources limited to our machine which is also a single point of failure.
+What we just did has created a cluster of containers on our development machine, meaning resources limited to our machine which is also a single point of failure. Maybe nice, but surely not brilliant.
 
 The idea behind the deployment we just did with docker-compose is that for a productive environment it should be executed in a [swarm](https://docs.docker.com/engine/swarm/), which should require little or no change to it.
 I am also pretty confident that the same architecture can be achieved with other Docker orchestrators such as  [Kubernetes](https://kubernetes.io).
