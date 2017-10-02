@@ -206,6 +206,9 @@ After this command, the architecture of your application deployment will be some
 # OK. What's next?
 This part is just a list of ideas of how I believe this project should evolve from this point on, so be warned that you will not find any code for the below ideas.
 
+## The app itself
+This is my first project in Go and my first ReST API implementation at the same time, so no surprises if the first thing that would need to be done next is to learn a bit more about these two topics and see what can be improved.
+
 ## Productive environments
 ### Deployment on distributed hardware
 What we just did has created a very nice cluster of containers on our development machine, meaning resources limited to our machine which is also a single point of failure.
