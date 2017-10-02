@@ -176,7 +176,7 @@ Once you are happy, you can create more containers serving the application:
 
 when doing so, two new containers running our application will be spawned, and the load balancer will start forwarding the requests to the three of them (more details [here](https://docs.docker.com/docker-cloud/getting-started/deploy-app/9_load-balance_the_service/)):
 
-    $ docker logs cockerels_load_balancer_1
+    $ docker logs dockerelk_load_balancer_1
     [a lot of stuff]
     backend default_service
       server dockerelk_todolist_1 dockerelk_todolist_1:8080 check inter 2000 rise 2 fall 3
