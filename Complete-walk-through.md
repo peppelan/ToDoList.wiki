@@ -78,6 +78,7 @@ or delete it:
 ... and verify it is no longer there
 
     $ curl -XGET "http://localhost:8080/todos"
+    {}
 
 ## Automated testing
 The very same sequence that you just ran, is automated in `ToDoList/src/acceptance_tests/crud.go`: you can quickly run it with the provided utility script:
@@ -186,6 +187,7 @@ when doing so, two new containers running our application will be spawned, and t
 
 ### Replicating the database
 You can also scale the database nodes:
+
     $ docker-compose scale elasticsearch=3
     Creating and starting dockerelk_elasticsearch_2 ... done
     Creating and starting dockerelk_elasticsearch_3 ... done
