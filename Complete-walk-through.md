@@ -134,6 +134,8 @@ The project comes with a script that aggregates the above mentioned scripts for 
 
 we can think of this as what would be run in a collaborative environment's continuous integration system (i.e. Jenkins) to finally being able to mark a commit (or a branch) as acceptable or not.
 
+For example, this very script is [called on Travis CI](https://travis-ci.org/peppelan/ToDoList), and the current status of the 'master' branch is ![status](https://travis-ci.org/peppelan/ToDoList.svg?branch=master).
+
 # Scaling
 Here we get to the fun stuff mentioned before.
 As this is a web app providing To-Do lists, and a lot of people on Earth do have stuff to be done, we can safely assume that this app will become very popular, very soon. Or maybe it will not...
