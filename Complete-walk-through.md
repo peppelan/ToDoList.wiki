@@ -209,6 +209,11 @@ After this command, the architecture of your application deployment will be some
 
 [[https://github.com/peppelan/ToDoList-images/blob/master/architecture.png|alt=architecture]]
 
+# Tracing
+The application also supports distributed tracing through [zipkin](http://zipkin.io), when the ZIPKIN_URL environment variable is defined:
+
+[[https://github.com/peppelan/ToDoList-images/blob/master/zipkin.png|alt=zipkin]]
+
 # OK. What's next?
 This part is just a list of ideas of how I believe this project should evolve from this point on, so be warned that you will not find any code for the below ideas.
 
